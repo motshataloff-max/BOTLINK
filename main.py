@@ -2,12 +2,21 @@ import os
 import telebot
 from flask import Flask
 from threading import Thread
+from dotenv import load_dotenv
+
+# Загружаем переменные из файла .env
+load_dotenv()
 
 # ===== ПЕРЕМЕННЫЕ =====
-TOKEN = 9159110760:AAHqoe39n1s1FTqWSRu3z4otzSby3wld7VQ
-ADMIN_GROUP_ID = -5519423485
-GROUP_LINK = https://t.me/+pi5dd7EUqixmZDQy
+# Теперь мы берем их из окружения, а не пишем прямо в коде!
+TOKEN = os.getenv("BOT_TOKEN")
+ADMIN_GROUP_ID = os.getenv("ADMIN_GROUP_ID")
+GROUP_LINK = os.getenv("GROUP_LINK")
 # ======================
+
+# Проверка на случай, если токен не загрузился
+if not TOKEN:
+    raise ValueError("Токен бота не найден! Проверь файл .env")
 
 bot = telebot.TeleBot(TOKEN)
 app = Flask(__name__)
